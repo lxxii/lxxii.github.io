@@ -1,233 +1,236 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="no-js">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-        <meta name="description" content="">
-        <meta name="keywords" content="">
-        <meta name="author" content="">
-        <title>视频</title>
-        <!-- Google Font -->
-        <link href='https://fonts.googleapis.com/css?family=Oswald:400,300,700,900' rel='stylesheet' type='text/css'>
-        <link href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900' rel='stylesheet' type='text/css'>
-        <!-- Styles -->
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/bootstrap.min.css">        
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/font-awesome-4.7.0/css/font-awesome.min.css">
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/pe-icon-7-stroke/css/pe-icon-7.css">
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/animate.min.css"> 
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/animations.css"> 
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/owl.carousel.css">
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/theme-red.css">        
-        <link rel="stylesheet" href="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/style.css">
-        <!--  Js -->
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/modernizr.custom.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/jquery-2.1.3.min.js"></script>
-    </head>
-    <body>
-	<style>
-	    .tab a {color: #333;padding: 0 8px;letter-spacing: 1px;text-decoration: none}
-	    .tab a:hover {color: #ff1919;text-decoration: none}
-	    .tab a.activ {color: #ff1919}
-	    .row {padding: 0;margin: 0;position: relative;overflow: hidden;clear: both;box-sizing: border-box;}
-	    .col {padding: 3.125px;float: left;position: relative;display: block;box-sizing: border-box;}
-	    .btn {padding: 10px 0;letter-spacing: 1px;}
-	</style>
-        <!-- PRELOADER -->
-        <div class="preloader">
-            <div class="spinner">
-                <div class="dot1"></div>
-                <div class="dot2"></div>
-            </div>
-        </div>    
-        <!-- end: PRELOADER  --> 
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <title>视频</title>
+    <!-- Google Font -->
+    <link href='https://fonts.googleapis.com/css?family=Oswald:400,300,700,900' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Lato:300,400,700,900' rel='stylesheet' type='text/css'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">        
+    <link rel="stylesheet" href="assets/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/pe-icon-7-stroke/css/pe-icon-7.css">
+    <link rel="stylesheet" href="assets/css/animate.min.css"> 
+    <link rel="stylesheet" href="assets/css/animations.css"> 
+    <link rel="stylesheet" href="assets/css/owl.carousel.css">
+    <link rel="stylesheet" href="assets/css/theme-red.css">        
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!--  Js -->
+    <script src="assets/js/modernizr.custom.js"></script>
+    <script src="assets/js/jquery-2.1.3.min.js"></script>
+</head>
+<body>
 
-
-        <!-- NAVIGATION -->
-        <nav role="navigation">
-            <!-- Logo -->
-            <div class="logo-box">
-                <a href="index.html" class="logo logo-img">
-                    <img src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/img/logo-red.png" class="img-responsive" alt="euforia">
-                </a>
-            </div>
-            <!-- Menu button mobile -->
-            <button type="button" role="button" aria-label="Toggle Navigation" class="menu-button-mobile lines-button x2">
-                <span class="lines"></span>
-            </button>
-            <!-- Menu -->
-            <div class="menu-box my-scrollbar">
-                <div id="dl-menu" class="dl-menuwrapper">
-                    <ul class="dl-menu dl-menuopen">
-                        <li><a class="page-link" href="index.html#home" data-hover="首页">首页</a></li>
-                        <li><a class="page-link" href="index.html#blog" data-hover="博客">博客</a></li>
-			<li><a class="page-link" href="index.html#portfolio" data-hover="项目">项目</a></li>
-                        <li><a class="page-link" href="index.html#services" data-hover="服务">服务</a></li>
-                        <li><a class="page-link" href="index.html#about" data-hover="关于">关于</a></li>
-                        <li><a class="page-link" href="index.html#contact" data-hover="联系">联系</a></li>
-                    </ul>  
-                </div>  
-            </div>
-            <footer class="footer">
-                <ul class="social-icons social-v1">
-                    <li><a href="//wpa.qq.com/msgrd?v=3&uin=13511039&site=qq&menu=yes" target="_blank" class="fa fa-qq"><i class="fa fa-qq color-default"></i></a></li>
-                    <li><a href="//user.qzone.qq.com/13511039/" target="_blank" class="fa fa-qzone"><i class="fa fa-qzone color-default"></i></a></li>
-                    <li><a href="//weibo.com/zozo8/" target="_blank" class="fa fa-weibo"><i class="fa fa-weibo color-default"></i></a></li> 
-                    <li><a href="//www.youtube.com/channel/UCaozw1mci4WNeCGsxWqll9A" target="_blank" class="fa fa-youtube-play"><i class="fa fa-youtube-play color-default"></i></a></li>
-                </ul>   
-                <div class="copyright">
-                    Copyright &copy; 2023 <a href="/">左爱</a><br>All Rights Reserved.
-                    <br />
-                    本站已运行:
-                    <span id="runtime"></span>
-                    <script type="text/javascript">
-                        function show_date_time() {
-                            window.setTimeout( "show_date_time()", 1000 );
-                            BirthDay = new Date( "01-01-2020 0:0:0" ); //建站日期
-                            today = new Date();
-                            timeold = ( today.getTime() - BirthDay.getTime() );
-                            sectimeold = timeold / 1000
-                            secondsold = Math.floor( sectimeold );
-                            msPerDay = 24 * 60 * 60 * 1000
-                            e_daysold = timeold / msPerDay
-                            daysold = Math.floor( e_daysold );
-                            e_hrsold = ( daysold - e_daysold ) * -24;
-                            hrsold = Math.floor( e_hrsold );
-                            e_minsold = ( hrsold - e_hrsold ) * -60;
-                            minsold = Math.floor( ( hrsold - e_hrsold ) * -60 );
-                            seconds = Math.floor((minsold - e_minsold) * -60);
-                            runtime.innerHTML = daysold + "天" + hrsold + "小时" + minsold + "分" + seconds + "秒";
-                        }
-                        show_date_time();
-                    </script>
-		    <style>
-			#runtime{animation:change 18s infinite;font-weight:800; }						
-			@keyframes change{0%{color:#FF0000;}16.6%{color:#FF7F00;}33.3%{color:#FFFF00;}50%{color:#00FF00;}66.6%{color:#00FFFF;}83.3%{color:#0000FF;}100% {color:#8B00FF;}}
-		    </style>
-                </div>
-            </footer>       
-        </nav>
-        <!-- end: NAVIGATION -->   
-
-
-        <!-- PAGE-WRAPPER -->
-        <div class="page-wrapper">
-
-
-            <!-- Blog-post Section --> 
-            <section id="v" class="page-activ">       
-                <div class="content">
-
-
-		    <div class="container-fluid">
-			<div class="row">
-			    <div class="col-md-10 col-md-offset-1 post-content">
-				<div class="play" style="margin-top: 2.1%;padding-top:56.25%;position: relative;overflow: hidden;">
-				    <iframe id="video" style="position: absolute;top: 0;width: 100%;height: 100%;" src="assets/jx/play.html" ></iframe>
-				</div>
-
-				<div class="row">
-				    <blockquote>程序员那么可爱</blockquote>                        
-				    <h5 class="tab"><a href="javascript:;">播放列表</a><a href="javascript:;">简介</a></h5>                        
-
-				    <ul class="row list">
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f0040q2g5e7.html">第1集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f0040xgc5f0.html">第2集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f004055bexy.html">第3集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/p0040qjlkjb.html">第4集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/m0040qiy3l7.html">第5集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/e0040crbiqg.html">第6集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/x00404xa618.html">第7集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/d0040kgoshf.html">第8集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/e0040svzv0s.html">第9集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/v0040pcrm2x.html">第10集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/i0040u8utfj.html">第11集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/k0040dw46wj.html">第12集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/l0040pkj5sw.html">第13集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/o0040lc6elw.html">第14集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/c0040has6ft.html">第15集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/y00408q8xk8.html">第16集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/r00400ivy0t.html">第17集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/k0040ucv2wh.html">第18集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/d0040lz3iqh.html">第19集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/g0040tor38h.html">第20集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/h0040mswzip.html">第21集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f00400h3ylv.html">第22集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/g00408le6t2.html">第23集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/n0040zyivmp.html">第24集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/i00402yj3rr.html">第25集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/p0040ui9ru9.html">第26集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/k0040zdlvat.html">第27集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/h0040uuxbf4.html">第28集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=">第29集</a></li>
-					<li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=">第30集</a></li>
-				    </ul>
-				    <ul class="row info hide">
-					<li>导演：吴强</li>
-					<li>主演：邢昭林 祝绪丹 易大千 田依桐</li>
-					<li>简介：　　爱上代码男神姜逸城后，陆漓不仅攻读姜逸城同校+计算机专业，还在心里埋下了一颗程序媛种子。陆漓以追求姜逸城为目标，一路复制姜氏学霸之路，却没想到姜逸城的创业公司竟然不招女生。为了近距离拿下大神，陆漓不惜女扮男装入职姜逸城公司，开始与傲娇总裁姜逸城斗智斗勇。一次次的打击和身份怀疑让陆漓在公司举步维艰，为了自己的暗恋事业和人生目标，陆漓拼尽一切抓住机会，终于和姜逸城达成一年的契约夫妇。两人在同居中展开甜蜜互动，姜逸城对陆漓渐渐动心而不自知。</li>
-				    </ul>
-
-				</div>
-
-
-			    </div><!-- .col-lg-10 --> 
-			</div><!-- .row -->   
-		    </div><!-- .container-fluid -->
-
-
-                    <!-- JS SCRIPT -->
-                    <script type="text/javascript">
-			jQuery(document).ready(function () {
-
-			    stellar_init('.content');
-
-			});
-                    </script> 
-
-		    <script type="text/javascript">
-			(function ($) {
-			    var $a = $('.tab a'),
-				    $ul = $('.row ul'),
-				    $btns = $('.row li a');
-			    $first = $('.tab a:first-child'),
-				    $first.addClass('activ');
-			    $a.click(function () {
-				var $this = $(this);
-				var $t = $this.index();
-				$a.removeClass();
-				$this.addClass('activ');
-				$ul.addClass('hide').removeClass('show');
-				$ul.eq($t).addClass('show');
-			    });
-			    $btns.on('click', function () {
-				var url = $(this).attr("data-url");
-				document.getElementById('video').src = '' + url;
-			    });
-			})(jQuery);
-		    </script>
-                    <!-- end: JS SCRIPT -->
-
-                </div><!-- .content -->  
-            </section>
-            <!-- end: Blog-post Section -->
-
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="spinner">
+            <div class="dot1"></div>
+            <div class="dot2"></div>
         </div>
-        <!-- end: PAGE-WRAPPER -->
+    </div>    
+    <!-- end: PRELOADER  --> 
+    
+    
+    <!-- NAVIGATION -->
+    <nav role="navigation">
+        <!-- Logo -->
+        <div class="logo-box">
+            <a href="index.html" class="logo logo-img">
+                <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-label="lxxii" focusable="false">
+                    <path fill="currentColor" d="M175 249.5V416h59l-.2-166.2-.3-166.3-29.2-.3L175 83zM695 188v21h36v-42h-36zm-190.4-18.8c.4.7 10.2 14.5 21.6 30.7 11.5 16.1 20.7 29.9 20.5 30.5-.4 1-31.5 45.2-41.4 58.8l-3.5 4.8H539l13.7-20.5c7.5-11.3 14-20.5 14.4-20.5s6.7 9.2 14.1 20.5l13.3 20.5h18.8c10.3 0 18.7-.3 18.7-.6s-10.1-14.7-22.5-32-22.5-31.7-22.5-32 9.7-14 21.5-30.4 21.5-30.1 21.5-30.4-8.4-.6-18.7-.6h-18.8L580 188c-6.9 11-12.7 20-13 20s-6.1-8.9-13-19.8l-12.5-19.7-18.8-.3c-15-.2-18.7 0-18.1 1M300 231.5c0 .3 13.9 20.1 30.8 43.9 17 23.8 31.2 43.7 31.5 44.3.4.5-14.2 21.9-32.3 47.4s-33 46.7-33 47.1c0 .5 11.2.8 25 .8h25l21.2-32c11.7-17.6 21.5-31.9 21.8-31.9s9.9 14.3 21.4 31.9l21 32h25.9c14.2 0 25.7-.4 25.5-.8-.1-.5-15.3-21.8-33.6-47.5L416.9 320l21.7-30.2c12-16.7 26.4-36.7 32.1-44.6L481 231h-52.5l-19 30.5C399.1 278.2 390.3 292 390 292s-9.1-13.6-19.6-30.3l-19.1-30.2-25.6-.3c-14.2-.1-25.7 0-25.7.3m395 96V417h36V238h-36zM797 254v16h28v-32h-28zm0 97.5V415h28V288h-28z"/>
+                </svg>
+            </a>
+        </div>
+        <!-- Menu button mobile -->
+        <button type="button" role="button" aria-label="Toggle Navigation" class="menu-button-mobile lines-button x2">
+            <span class="lines"></span>
+        </button>
+        <!-- Menu -->
+        <div class="menu-box my-scrollbar">
+            <div id="dl-menu" class="dl-menuwrapper">
+                <ul class="dl-menu dl-menuopen">
+                    <li><a class="page-link" href="index.html#home" data-hover="首页">首页</a></li>
+                    <li><a class="page-link" href="index.html#blog" data-hover="博客">博客</a></li>
+                    <li><a class="page-link" href="index.html#portfolio" data-hover="项目">项目</a></li>
+                    <li><a class="page-link" href="index.html#services" data-hover="服务">服务</a></li>
+                    <li><a class="page-link" href="index.html#about" data-hover="关于">关于</a></li>
+                    <li><a class="page-link" href="index.html#contact" data-hover="联系">联系</a></li>
+                </ul>  
+            </div>  
+        </div>
+        <footer class="footer">
+            <ul class="social-icons social-v1">
+                <li><a href="https://www.youtube.com/channel/UCaozw1mci4WNeCGsxWqll9A" target="_blank" class="fa fa-youtube-play"><i class="fa fa-youtube-play color-default"></i></a></li>
+                <li><a href="https://v.douyin.com/G-jNxPO7wAo" target="_blank" class="fa fa-douyin"><i class="fa fa-douyin color-default"></i></a></li> 
+                <li><a href="https://www.facebook.com/zoainn" target="_blank" class="fa fa-facebook"><i class="fa fa-facebook color-default"></i></a></li>
+                <li><a href="https://x.com/zoainn" target="_blank" class="fa fa-x"><i class="fa fa-x color-default"></i></a></li>
+            </ul>    
+            <div class="copyright">
+                Copyright &copy; <span id="copyright-year">2020</span> <a href="/">左爱</a><br>All Rights Reserved.
+                <br />
+                运行时长:
+                <span id="runtime"></span>
+            </div>
+        </footer>       
+    </nav>
+    <!-- end: NAVIGATION -->   
+    
+    
+    <!-- PAGE-WRAPPER -->
+    <div class="page-wrapper">
+        
+        
+        <!-- Blog-post Section --> 
+        <section id="v" class="page-activ">       
+            <div class="content">
+                
+                
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-10 col-md-offset-1 post-content">
+                            <div class="play" style="margin-top: 2.1%;padding-top:56.25%;position: relative;overflow: hidden;">
+                                <iframe id="video" style="position: absolute;top: 0;width: 100%;height: 100%;" src="assets/jx/play.html" ></iframe>
+                            </div>
+                            
+                            <div class="row">
+                                <blockquote>程序员那么可爱</blockquote>                        
+                                <h5 class="tab">
+                                    <a href="javascript:;" class="activ color-default">播放列表</a>
+                                    <a href="javascript:;">简介</a>
+                                </h5>                        
+                                
+                                <ul class="row list">
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f0040q2g5e7.html">第1集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f0040xgc5f0.html">第2集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f004055bexy.html">第3集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/p0040qjlkjb.html">第4集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/m0040qiy3l7.html">第5集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/e0040crbiqg.html">第6集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/x00404xa618.html">第7集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/d0040kgoshf.html">第8集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/e0040svzv0s.html">第9集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/v0040pcrm2x.html">第10集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/i0040u8utfj.html">第11集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/k0040dw46wj.html">第12集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/l0040pkj5sw.html">第13集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/o0040lc6elw.html">第14集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/c0040has6ft.html">第15集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/y00408q8xk8.html">第16集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/r00400ivy0t.html">第17集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/k0040ucv2wh.html">第18集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/d0040lz3iqh.html">第19集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/g0040tor38h.html">第20集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/h0040mswzip.html">第21集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/f00400h3ylv.html">第22集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/g00408le6t2.html">第23集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/n0040zyivmp.html">第24集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/i00402yj3rr.html">第25集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/p0040ui9ru9.html">第26集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/k0040zdlvat.html">第27集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=https://v.qq.com/x/cover/mzc00200xzrf1up/h0040uuxbf4.html">第28集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=">第29集</a></li>
+                                    <li class="col col-lg-1 col-md-2 col-xs-3"><a class="btn btn-default show" href="javascript:;" data-url="//vip.parwix.com:4433/player/?url=">第30集</a></li>
+                                </ul>
+                                <ul class="row info hide">
+                                    <li>导演：吴强</li>
+                                    <li>主演：邢昭林 祝绪丹 易大千 田依桐</li>
+                                    <li>简介：　　爱上代码男神姜逸城后，陆漓不仅攻读姜逸城同校+计算机专业，还在心里埋下了一颗程序媛种子。陆漓以追求姜逸城为目标，一路复制姜氏学霸之路，却没想到姜逸城的创业公司竟然不招女生。为了近距离拿下大神，陆漓不惜女扮男装入职姜逸城公司，开始与傲娇总裁姜逸城斗智斗勇。一次次的打击和身份怀疑让陆漓在公司举步维艰，为了自己的暗恋事业和人生目标，陆漓拼尽一切抓住机会，终于和姜逸城达成一年的契约夫妇。两人在同居中展开甜蜜互动，姜逸城对陆漓渐渐动心而不自知。</li>
+                                </ul>
+                                
+                            </div>
+                            
+                            
+                        </div><!-- .col-lg-10 --> 
+                    </div><!-- .row -->   
+                </div><!-- .container-fluid -->
+                
+                
+                <!-- JS SCRIPT -->
+                <script type="text/javascript">
+                    jQuery(document).ready(function () {
+                        
+                        stellar_init('.content');
+                        
+                    });
+                </script> 
+                
+                <script type="text/javascript">
+                (function ($) {
+                    $(function () {
 
+                        // 播放列表和简介切换
+                        var $tabs = $('.tab a');
+                        var $lists = $('.tab').nextAll('ul').slice(0, 2);
 
-        <!-- PLUGIN SCRIPTS -->
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/bootstrap.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/imagesloaded.pkgd.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/masonry.pkgd.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/jquery.backstretch.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/jquery.stellar.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/owl.carousel.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/jquery.shuffle.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/jquery.hoverdir.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/jquery.lazy.min.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/functions.js"></script>
-        <script src="//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/js/custom.js"></script>
+                        $tabs.off('click.videoTab').on('click.videoTab', function (e) {
+                            e.preventDefault();
+                            this.blur(); // 立即释放点击焦点，彻底杜绝鼠标移开后残余变色
 
+                            var index = $(this).index();
 
-    </body>
+                            // 移除所有标签的高亮，给当前点击的标签加上主题色
+                            $tabs.removeClass('activ color-default');
+                            $(this).addClass('activ color-default');
+
+                            // 切换下方对应的内容区域
+                            $lists.addClass('hide').removeClass('show');
+                            $lists.eq(index).removeClass('hide').addClass('show');
+                        });
+
+                        // 默认初始化：选中“播放列表”
+                        $tabs.removeClass('activ color-default').first().addClass('activ color-default');
+                        $lists.addClass('hide').removeClass('show');
+                        $lists.first().removeClass('hide').addClass('show');
+
+                        // 点击集数切换视频
+                        $('.list a.show').off('click.videoPlayer').on('click.videoPlayer', function (e) {
+                            e.preventDefault();
+                            this.blur();
+
+                            var url = $(this).attr('data-url');
+
+                            // 只在播放地址不为空时切换
+                            if (url && url.trim() !== '') {
+                                $('#video').attr('src', url);
+                            }
+                        });
+
+                    });
+                })(jQuery);
+                </script>
+                <!-- end: JS SCRIPT -->
+                
+            </div><!-- .content -->  
+        </section>
+        <!-- end: Blog-post Section -->
+        
+    </div>
+    <!-- end: PAGE-WRAPPER -->
+    
+    
+    <!-- PLUGIN SCRIPTS -->
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/js/masonry.pkgd.min.js"></script>
+    <script src="assets/js/jquery.backstretch.min.js"></script>
+    <script src="assets/js/jquery.stellar.min.js"></script>
+    <script src="assets/js/owl.carousel.min.js"></script>
+    <script src="assets/js/jquery.shuffle.min.js"></script>
+    <script src="assets/js/jquery.hoverdir.js"></script>
+    <script src="assets/js/jquery.lazy.min.js"></script>
+    <script src="assets/js/functions.js"></script>
+    <script src="assets/js/custom.js"></script>
+    
+    
+    <!-- STYLE SWITCHER --> 
+    <!-- 
+    IMPORTANT: Delete plugin script "style-switcher.js" to disable style-swither.                    
+    --> 
+    <script src="assets/style-switcher/style-switcher.js"></script>
+    
+</body>
 </html>
