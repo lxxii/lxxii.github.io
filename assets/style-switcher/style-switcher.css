@@ -3,7 +3,7 @@
 ------------------------------------------------------*/
 .style-switcher {
     position: fixed;
-    z-index: 9;
+    z-index: 2147483600;
     top: 0;
     bottom: 0;
     right: -300px;
@@ -14,8 +14,24 @@
     -o-transition: all .5s ease;
     transition: all .5s ease;
 }
-.style-switcher:hover {
+.style-switcher.is-open {
     right: 0;
+}
+
+/* 仅在支持鼠标悬停的桌面设备上启用 hover 展开，防止手机端点击后状态粘滞 */
+@media (hover: hover) and (pointer: fine) {
+    .style-switcher:hover {
+        right: 0;
+    }
+}
+
+.style-switcher .icon-switcher {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.style-switcher .icon-switcher:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 .style-switcher .body-switcher {
     width: 300px;
@@ -156,3 +172,19 @@
 }
 
 .bg-metalic { background: #8e9eab; }
+
+
+/* Touch-friendly responsive switcher panel */
+@media (max-width: 600px) {
+  .style-switcher { width: min(300px, calc(100vw - 50px)); right: max(-300px, calc(50px - 100vw)); }
+  .style-switcher .body-switcher { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .style-switcher { 
+      width: min(300px, calc(100vw - 50px)); 
+      right: max(-300px, calc(50px - 100vw)); 
+      touch-action: pan-y;
+  }
+  .style-switcher .body-switcher { width: 100%; }
+}
