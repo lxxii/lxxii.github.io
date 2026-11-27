@@ -175,32 +175,32 @@
 }
 
 .social-icons li .fa-facebook {
-  color: #3B5998;
+  color: #0866ff;
 }
 .social-icons li .fa-qq {
   color: #0BB2FF;
 }
-.social-icons li .fa-qzone {
-  color: #FBC440;
+.social-icons li .fa-douyin {
+  color: #121212;
 }
-.social-icons li .fa-weibo {
-  color: #E6162D;
+.social-icons li .fa-x {
+  color: #0f1419;
 }
 .social-icons li .fa-youtube-play {
   color: #f00;
 }
 
 html.no-touch .social-icons li a.fa-facebook:hover:before {
-  color: #3B5998;
+  color: #0866ff;
 }
 html.no-touch .social-icons li a.fa-qq:hover:before {
   color: #0BB2FF;
 }
-html.no-touch .social-icons li a.fa-qzone:hover:before {
-  color: #FBC440
+html.no-touch .social-icons li a.fa-douyin:hover:before {
+  color: #121212
 }
-html.no-touch .social-icons li a.fa-weibo:hover:before {
-  color: #E6162D;
+html.no-touch .social-icons li a.fa-x:hover:before {
+  color: #0f1419;
 }
 html.no-touch .social-icons li a.fa-youtube-play:hover:before {
   color: #f00;
@@ -209,4 +209,256 @@ html.no-touch .social-icons li a.fa-youtube-play:hover:before {
 
 .style-switcher .icon-switcher i {
   background: transparent !important;
+}
+
+
+/* ==========================================================
+   GLOBAL MOBILE MENU FIX v2
+   Keep the toggle above page overlays and make the menu
+   independent from the theme's jQuery initialization.
+   ========================================================== */
+@media (max-width: 991px) {
+  html body nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 2147483000 !important;
+    isolation: isolate;
+    pointer-events: auto !important;
+  }
+
+  html body nav .menu-button-mobile {
+    position: fixed !important;
+    top: 8px !important;
+    right: 10px !important;
+    left: auto !important;
+    z-index: 2147483003 !important;
+    display: block !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 7px !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+  }
+
+  html body nav .menu-box {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto;
+    z-index: 2147483001 !important;
+    pointer-events: auto !important;
+  }
+
+  html body nav .menu-box.dl-show {
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html body .preloader {
+    pointer-events: none !important;
+  }
+}
+
+
+/* =====================================================
+   网站运行时间文字样式 彩虹渐变颜色循环显示
+   ===================================================== */
+
+#runtime {
+    animation: change 18s infinite;
+    font-weight: 800;
+}
+
+@keyframes change {
+    0% {
+        color: #FF0000;
+    }
+    16.6% {
+        color: #FF7F00;
+    }
+    33.3% {
+        color: #FFFF00;
+    }
+    50% {
+        color: #00FF00;
+    }
+    66.6% {
+        color: #00FFFF;
+    }
+    83.3% {
+        color: #0000FF;
+    }
+    100% {
+        color: #8B00FF;
+    }
+}
+
+
+/* =====================================================
+   logo 规则与动画 HTML5 原生拾色器
+   ===================================================== */
+nav .logo-box .logo svg {
+  height: 30px;
+  width: auto;
+  display: block;
+  color: var(--logo-color, #ff1919);
+  transition: color .3s ease;
+}
+@media (min-width: 768px) {
+  nav .logo-box .logo svg { height: 40px; }
+}
+@media (min-width: 992px) {
+  nav .logo-box .logo.logo-img svg,
+  nav .logo-box .logo.logo-v2 svg {
+    margin: auto;
+    height: auto;
+    width: 100%;
+    max-width: 210px;
+  }
+}
+@media (min-width: 1200px) {
+  nav .logo-box .logo.logo-img svg,
+  nav .logo-box .logo.logo-v2 svg { max-width: 230px; }
+}
+
+nav .logo-box .logo.logo-v2:before {
+  right: -12px;
+  bottom: -13px;
+  width: 203px;
+  height: 107px;
+  position: absolute;
+}
+
+
+/* 3D 翻转 */
+nav .logo-box .logo {
+  perspective: 600px;
+  perspective-origin: center center;   /* 透视中心，默认就是 center，写出来更明确 */
+}
+nav .logo-box .logo svg {
+  transition: transform .6s cubic-bezier(.4,.1,.2,1);
+  transform-style: preserve-3d;
+  transform-origin: center center;     /* 旋转原点 */
+  will-change: transform;              /* 提示浏览器启用 GPU 加速（可选） */
+}
+nav .logo-box .logo:hover svg {
+  transform: rotateY(360deg);
+}
+
+/* 无障碍兜底 */
+@media (prefers-reduced-motion: reduce) {
+  nav .logo-box .logo:hover svg { transform: none; }
+}
+
+
+/* 拾色器外层对齐 */
+.custom-rgb-box {
+    display: flex;
+    align-items: center;
+    margin: 4px 2px;
+}
+
+/* 40x40 色块外观（保持与原主题色块一致的边框与大小） */
+.custom-rgb-box input[type="color"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: solid 2px #292929;
+    background: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.2s;
+}
+
+.custom-rgb-box input[type="color"]:hover {
+    transform: scale(1.06);
+}
+
+/* 消除浏览器默认内边距 */
+.custom-rgb-box input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.custom-rgb-box input[type="color"]::-webkit-color-swatch {
+    border: none;
+}
+
+/* 右侧色值文字提示 */
+#logo_rgb_text {
+    margin-left: 10px;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+
+
+/* === 视频播放列表与选项卡样式 === */
+
+/* 选项卡基础样式 */
+.tab a {
+    padding: 0 8px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: none;
+}
+
+/* 未选中状态：统一显示深灰色 */
+.tab a:not(.color-default),
+.tab a:not(.color-default):hover,
+.tab a:not(.color-default):focus,
+.tab a:not(.color-default):active {
+    color: #333;
+    text-decoration: none;
+    outline: none;
+}
+
+/* 选中状态：保留当前主题颜色 */
+.tab a.color-default,
+.tab a.color-default:hover,
+.tab a.color-default:focus,
+.tab a.color-default:active {
+    text-decoration: none;
+    outline: none;
+}
+
+/* 列表基础布局 */
+.row {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    position: relative;
+    overflow: hidden;
+    clear: both;
+    box-sizing: border-box;
+}
+
+/* 列表项目布局 */
+.col {
+    padding: 3.125px;
+    float: left;
+    list-style: none;
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+}
+
+/* 集数按钮 */
+.list .btn {
+    padding: 10px 0;
+    letter-spacing: 1px;
 }

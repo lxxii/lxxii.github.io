@@ -2137,19 +2137,19 @@ nav.nav-opacity ul.dl-menu li a::before {
   color: #fff;
   background: #0BB2FF;
 }
-.blog-post .post-content .post-caption .sharing-btns .btn.qzone {
-  color: #FBC440;
+.blog-post .post-content .post-caption .sharing-btns .btn.douyin {
+  color: #121212;
 }
-.blog-post .post-content .post-caption .sharing-btns .btn.qzone:hover {
+.blog-post .post-content .post-caption .sharing-btns .btn.douyin:hover {
   color: #fff;
-  background: #FBC440;
+  background: #121212;
 }
-.blog-post .post-content .post-caption .sharing-btns .btn.weibo {
-  color: #E6162D;
+.blog-post .post-content .post-caption .sharing-btns .btn.x {
+  color: #0f1419;
 }
-.blog-post .post-content .post-caption .sharing-btns .btn.weibo:hover {
+.blog-post .post-content .post-caption .sharing-btns .btn.x:hover {
   color: #fff;
-  background: #E6162D;
+  background: #0f1419;
 }
 .blog-post .post-content .post-caption .sharing-btns .btn.money {
   color: #5a3989;
@@ -3359,3 +3359,6 @@ html.no-touch .social-icons.social-3x li a:hover:before {
     display: inline-block;
   }
 }
+
+
+nav { --logo-color: #5A3989; }
