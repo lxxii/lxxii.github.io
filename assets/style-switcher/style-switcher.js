@@ -178,8 +178,8 @@ function switcher_color(v) {
         } else {
             // EDIT TO CSS
             $("#site-theme-color").remove();
-            $("head").append('<link id="site-theme-color" rel="stylesheet" href="assets/css/theme-' + v + '.css">');
-            //$("link#style-color").attr("href", "assets/css/theme-" + v + ".css");  
+            $("head").append('<link id="site-theme-color" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/theme-' + v + '.css">');
+            //$("link#style-color").attr("href", "https://cdn.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/css/theme-" + v + ".css");  
         }
         switcher_panel_activ('color-selector','bg-'+v); 
 
