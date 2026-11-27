@@ -27,37 +27,36 @@
  "use strict";
 
     
-$(window).load(function() {
-             
+$(document).ready(function() {
+
     /*==========================================
-       PRELOADER & PAGE TRANSITIONS (requires: functions.js)
+       PRELOADER & PAGE TRANSITIONS
+       Start the interface when the DOM is ready.
+       Do not wait for every image/background resource.
     =====================================================*/
 
-        // active navigation
-        $("nav").addClass('activ');
-        
-        // delete preloader
-        $(".preloader").delay("500").fadeOut(500);
-         
-        // page transitions
-        var myTimer = setTimeout(function () {
+    $("nav").addClass('activ');
 
-                PageTransitions.init({
-                    pages: $('.page-wrapper'),
-                    menu: 'ul.dl-menu',
-                    animcursor: 55, // 1 - 60
-                    nextAnimcursor: true  // true, false
-                });
-                clearTimeout(myTimer);
+    // Reveal the first screen as soon as the DOM is ready.
+    $(".preloader").stop(true, true).delay(0).fadeOut(250);
 
-        }, 1500); 
-        
-        
-        
-    /*==========================================
-       BLOG MASONRY (requires: masonry.pkgd.min.js)
-    =====================================================*/
-    
+    // Initialize navigation transitions without waiting for window.load.
+    PageTransitions.init({
+        pages: $('.page-wrapper'),
+        menu: 'ul.dl-menu',
+        animcursor: 55,
+        nextAnimcursor: true
+    });
+
+}); // end DOM ready
+
+
+/*==========================================
+   BLOG MASONRY
+   Keep layout calculation after images have loaded.
+=====================================================*/
+
+$(window).on('load', function() {
     var containerBlog = document.querySelector('.blog-masonry');
     if (containerBlog) {
         new Masonry(containerBlog, {
@@ -65,11 +64,6 @@ $(window).load(function() {
             columnWidth: containerBlog.querySelector('.item-sizer')
         });
     }
-    
- 
-
-    
-           
 }); // end window load  
 
 
@@ -87,7 +81,13 @@ $(document).ready(function() {
        DL-MENU (requires: functions.js)
     =====================================================*/  
     
-    $('#dl-menu').dlmenu();
+    // Initialize once. Re-running _init() on an existing instance would
+    // attach duplicate delegated submenu handlers.
+    $('#dl-menu').each(function() {
+        if (!$.data(this, 'dlmenu')) {
+            $(this).dlmenu();
+        }
+    });
 
  
     /*==========================================
@@ -96,7 +96,7 @@ $(document).ready(function() {
     
     var homeBg = document.querySelector('.home-bg');
     if (homeBg) {       
-        $('.home-bg').backstretch("//gcore.jsdelivr.net/gh/lxxii/lxxii.github.io@latest/assets/img/bg/1.jpg");     
+        $('.home-bg').backstretch("assets/img/bg/1.jpg");     
     }
     
 
@@ -196,3 +196,47 @@ $(window).resize(function() {
 
     
 })(jQuery);
+
+
+/* GLOBAL MOBILE MENU CLICK FALLBACK v2
+   Capture the real button click before page-level handlers can cancel it.
+   This is shared by all pages and intentionally does not edit HTML files.
+*/
+(function () {
+    'use strict';
+
+    function bindGlobalMobileMenu() {
+        if (document.documentElement.dataset.globalMobileMenuBound === '1') return;
+        document.documentElement.dataset.globalMobileMenuBound = '1';
+
+        document.addEventListener('click', function (event) {
+            var target = event.target;
+            var button = target && target.closest
+                ? target.closest('nav .menu-button-mobile')
+                : null;
+
+            if (!button || window.innerWidth > 991) return;
+
+            var nav = button.closest('nav');
+            var menu = nav ? nav.querySelector('.menu-box') : null;
+            if (!menu) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            if (typeof event.stopImmediatePropagation === 'function') {
+                event.stopImmediatePropagation();
+            }
+
+            var opening = !menu.classList.contains('dl-show');
+            menu.classList.toggle('dl-show', opening);
+            button.classList.toggle('close', opening);
+            button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        }, true);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindGlobalMobileMenu, { once: true });
+    } else {
+        bindGlobalMobileMenu();
+    }
+})();

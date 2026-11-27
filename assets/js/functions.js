@@ -1,3 +1,72 @@
+/* GLOBAL MOBILE MENU CLICK FALLBACK v2
+   Register before theme/plugin initialization so a later script error
+   cannot prevent the shared mobile toggle from working.
+*/
+(function () {
+    'use strict';
+    function bindGlobalMobileMenu() {
+        if (document.documentElement.dataset.globalMobileMenuBound === '1') return;
+        document.documentElement.dataset.globalMobileMenuBound = '1';
+
+        document.addEventListener('click', function (event) {
+            var target = event.target;
+            var button = target && target.closest
+                ? target.closest('nav .menu-button-mobile')
+                : null;
+            if (!button || window.innerWidth > 991) return;
+
+            var nav = button.closest('nav');
+            var menu = nav ? nav.querySelector('.menu-box') : null;
+            if (!menu) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            if (typeof event.stopImmediatePropagation === 'function') {
+                event.stopImmediatePropagation();
+            }
+
+            var opening = !menu.classList.contains('dl-show');
+            menu.classList.toggle('dl-show', opening);
+            button.classList.toggle('close', opening);
+            button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        }, true);
+
+        // 点击菜单外部空白处关闭
+	document.addEventListener('click', function (event) {
+	    if (window.innerWidth > 991) return;
+
+	    var target = event.target;
+	    if (!target || !target.closest) return;
+
+	    // 直接查找当前正处于展开状态的菜单
+	    var menu = document.querySelector('nav .menu-box.dl-show');
+	    if (!menu) return;
+
+	    var nav = menu.closest('nav');
+	    var button = nav ? nav.querySelector('.menu-button-mobile') : null;
+	    if (!button) return;
+
+	    // 点击按钮，交给原本的开关逻辑处理
+	    if (button.contains(target)) return;
+
+	    // 点击菜单列表或链接，不关闭，不影响跳转
+	    var list = menu.querySelector('.dl-menu');
+	    if (list && list.contains(target)) return;
+
+	    // 点击列表以外的空白处（包括 .menu-box 内的留白），关闭菜单
+	    menu.classList.remove('dl-show');
+	    button.classList.remove('close');
+	    button.setAttribute('aria-expanded', 'false');
+	}, true);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindGlobalMobileMenu, { once: true });
+    } else {
+        bindGlobalMobileMenu();
+    }
+})();
+
 /*
  *   Template Name: Euforia - Responsive Vcard Template
  *   Version: 1.2
@@ -286,15 +355,19 @@ function addMenuHeight() {
 
 			var self = this;
                         
-                        this.$buttonMobile.on( 'click.dlmenu', function() { 
-                                if( $(this).hasClass('close') ) {
-			            self.$menuScroll.removeClass('dl-show');
-                                    self.$buttonMobile.removeClass('close'); 
-				} else {
-			            self.$menuScroll.addClass('dl-show');
-                                    self.$buttonMobile.addClass('close');     
-				}
-				return false;
+                        // One namespaced handler for the shared mobile menu.
+                        // Remove a previous instance first so AJAX/page re-initialization
+                        // cannot accumulate duplicate click handlers.
+                        this.$buttonMobile.off( 'click.dlmenu' ).on( 'click.dlmenu', function( event ) {
+                                event.preventDefault();
+                                event.stopPropagation();
+
+                                var isOpen = !self.$menuScroll.hasClass('dl-show');
+                                self.$menuScroll.toggleClass('dl-show', isOpen);
+                                self.$buttonMobile.toggleClass('close', isOpen);
+                                self.$buttonMobile.attr('aria-expanded', isOpen ? 'true' : 'false');
+
+                                return false;
                         });
                         
 
@@ -487,10 +560,12 @@ PageTransitions = (function() {
 
                         nextPage(animcursor, pageStart);
                         
-                        var menuItem = jQuery(menu+' a[href*="'+pageStart+'"]');
-                        menuItem = menuItem['0'];
-                        menuItem = jQuery(menuItem.parentNode);
-                        menuItem.addClass('active');
+                        var menuItem = jQuery(menu + ' a[href*="' + pageStart + '"]');
+
+                        if (menuItem.length > 0) {
+                            menuItem = jQuery(menuItem[0].parentNode);
+                            menuItem.addClass('active');
+                        }
                         
                         navigationPage();
                         
@@ -509,12 +584,30 @@ PageTransitions = (function() {
             
                 /* --- CLICK TO PAGE TRANSACTIONS  --- */
                 jQuery(document).on("click", ".page-link", function (e) {
-                    
+
+                    var link = jQuery(this);
+                    var href = link.attr('href');
+
+                    if (!href) {
+                        return;
+                    }
+
+                    // 判断链接是否指向其他 HTML 页面
+                    var targetUrl = document.createElement('a');
+                    targetUrl.href = href;
+
+                    var currentPath = window.location.pathname.replace(/\/+$/, '');
+                    var targetPath = targetUrl.pathname.replace(/\/+$/, '');
+
+                    // 如果是其他页面，交给浏览器正常跳转
+                    if (targetPath !== currentPath) {
+                        return;
+                    }
+
                     e.preventDefault();
                     if (isAnimating) { return false; }                    
-                    var link = jQuery(this);
                     
-                    var ahref = link.attr('href').split("#");
+                    var ahref = href.split("#");
                     var ahrefhash = '#'+ahref[1];
                     
                     // validate page
@@ -527,7 +620,7 @@ PageTransitions = (function() {
                     var myTimer = setTimeout(function () {
 
                         nextPage(getAnimcursor( link ), ahrefhash, link);
-                        history.pushState('', 'New URL: '+link.attr('href'), link.attr('href'));
+                        history.pushState('','New URL: ' + href,href);
                         clearTimeout(myTimer);
 
                     }, mobileMenuClose());
@@ -563,7 +656,7 @@ PageTransitions = (function() {
                 if( jQuery('.menu-box').hasClass('dl-show') ) {
                     
                     jQuery('.menu-box').removeClass('dl-show');
-                    jQuery('.menu-button-mobile').removeClass('close');
+                    jQuery('.menu-button-mobile').removeClass('close').attr('aria-expanded', 'false');
                     timerDelay = 700;
                 }
                 
@@ -603,9 +696,9 @@ PageTransitions = (function() {
             
                 jQuery.ajax({
                url:$remote,
-              async: false,
+              async: true,
              beforeSend: false,
-             cache: false,
+             cache: true,
              dataType: 'html',
              context: document.body,
 //            beforeSend: function (xhr) {
@@ -1108,4 +1201,99 @@ PageTransitions = (function() {
 
 	return { init : init, updateAnimcursor: updateAnimcursor, updateNextAnimcursor: updateNextAnimcursor };
 
+})();
+
+
+/* ----------------------------------------------------------
+   SITE RUNTIME & COPYRIGHT 网站运行时间统计 + Copyright 自动年份
+   ---------------------------------------------------------- */
+
+(function () {
+    'use strict';
+
+    // 等待 DOM 加载完成后执行
+    function initSiteInfo() {
+
+        /* ----------------------------------------------------------
+           1. 网站运行时间统计
+           建站日期：2020年1月1日 00:00:00
+           HTML：<span id="runtime"></span>
+        ---------------------------------------------------------- */
+
+        var runtimeEl = document.getElementById('runtime');
+
+        if (runtimeEl && runtimeEl.dataset.runtimeInitialized !== '1') {
+
+            runtimeEl.dataset.runtimeInitialized = '1';
+
+            var startTime = new Date(2020, 0, 1, 0, 0, 0).getTime();
+
+            function pad(n) {
+                return n < 10 ? '0' + n : n;
+            }
+
+            function showRuntime() {
+                var diff = Math.max(0, Date.now() - startTime);
+
+                var days = Math.floor(diff / 86400000);
+                var hours = Math.floor(diff % 86400000 / 3600000);
+                var mins = Math.floor(diff % 3600000 / 60000);
+                var secs = Math.floor(diff % 60000 / 1000);
+
+                runtimeEl.textContent =
+                    days + '天' +
+                    pad(hours) + '小时' +
+                    pad(mins) + '分' +
+                    pad(secs) + '秒';
+            }
+
+            showRuntime();
+            window.setInterval(showRuntime, 1000);
+        }
+
+
+        /* ----------------------------------------------------------
+           2. Copyright 自动更新年份
+           HTML：<span id="copyright-year"></span>
+        ---------------------------------------------------------- */
+
+        var copyrightYear = document.getElementById('copyright-year');
+
+        if (copyrightYear) {
+            copyrightYear.textContent = new Date().getFullYear();
+        }
+
+    }
+
+    // 兼容 DOM 加载前后执行
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSiteInfo, { once: true });
+    } else {
+        initSiteInfo();
+    }
+
+})();
+
+
+// PowerMode 初始化
+(function () {
+    function initPowerMode() {
+        if (typeof POWERMODE === 'undefined') {
+            return;
+        }
+
+        POWERMODE.colorful = true;
+        POWERMODE.shake = false;
+
+        if (!document.body.dataset.powermodeInitialized) {
+            document.body.addEventListener('input', POWERMODE);
+            document.body.dataset.powermodeInitialized = 'true';
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPowerMode);
+    } else {
+        initPowerMode();
+    }
 })();
